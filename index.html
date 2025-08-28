@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.svg" />
+    <script defer src="./scripts.js"></script>
+    <title>Kanban Task Management</title>
+  </head>
+
+  <body>
+    <!-- Navigation Sidebar -->
+    <nav class="side-bar" id="side-bar-div">
+      <div id="side-logo-div">
+        <img id="logo" src="./assets/logo-light.svg" alt="logo-light" />
+      </div>
+
+      <div class="boards-nav-links-div" id="boards-nav-links-div">
+        <h4 id="headline-sidepanel">ALL BOARDS (1)</h4>
+        <button class="board-btn">Launch Career</button>
+      </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div id="layout">
+      <header id="header" class="sticky-header">
+        <div class="header-name-div">
+          <img src="./assets/favicon.svg" alt="logo-mobile" class="logo-mobile" />
+          <h2 class="header-board-name" id="header-board-name">Launch Career</h2>
+        </div>
+      </header>
+
+      <div class="container">
+        <main class="card-column-main">
+          <!-- Columns (empty; tasks are injected dynamically) -->
+          <div class="column-div" data-status="todo">
+            <div id="todo-head-div" class="column-head-div">
+              <span class="dot" id="todo-dot"></span>
+              <h4 id="toDoText" class="columnHeader">TODO (0)</h4>
+            </div>
+            <div class="tasks-container"></div>
+          </div>
+
+          <div class="column-div" data-status="doing">
+            <div id="doing-head-div" class="column-head-div">
+              <span class="dot" id="doing-dot"></span>
+              <h4 id="doingText" class="columnHeader">DOING (0)</h4>
+            </div>
+            <div class="tasks-container"></div>
+          </div>
+
+          <div class="column-div" data-status="done">
+            <div id="done-head-div" class="column-head-div">
+              <span class="dot" id="done-dot"></span>
+              <h4 id="doneText" class="columnHeader">DONE (0)</h4>
+            </div>
+            <div class="tasks-container"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===== Modal Backdrop + Dialog (hidden by default) ===== -->
+    <div id="task-backdrop" hidden></div>
+
+    <div id="task-modal" hidden role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+      <div class="task-modal__header">
+        <h3 id="task-modal-title">Task</h3>
+        <button class="task-modal__close" type="button" aria-label="Close"><img class="close-icon" src="./assets/Group 45.png" alt=""/>
+        </button>
+      </div>
+
+      <label class="task-modal__label">Title
+        <input id="task-title-input" type="text" class="task-modal__input" />
+      </label>
+
+      <label class="task-modal__label">Description
+        <textarea id="task-desc-input" rows="4" class="task-modal__textarea"></textarea>
+      </label>
+
+      <label class="task-modal__label">Status
+        <div class="task-modal__selectwrap">
+          <select id="task-status-select" class="task-modal__select">
+            <option value="todo">todo</option>
+            <option value="doing">doing</option>
+            <option value="done">done</option>
+          </select>
+          <span class="task-modal__chevron">▾</span>
+        </div>
+      </label>
+
+      <div class="task-modal__actions">
+        <button id="task-save-btn" type="button" class="task-modal__save">Save</button>
+      </div>
+    </div>
+  </body>
+</html>
